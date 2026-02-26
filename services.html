@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Utsab Event Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        
+        /* Filter Animations */
+        .filter-item { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .filter-item.hidden-item { opacity: 0; transform: scale(0.9); position: absolute; pointer-events: none; z-index: -1; }
+        .filter-item.active-item { opacity: 1; transform: scale(1); position: relative; z-index: 1; }
+        
+        /* Active Tab Styling */
+        .filter-btn.active { background-color: #2563eb; color: white; border-color: #2563eb; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="text-3xl font-extrabold text-blue-600 tracking-tighter">UTSAB<span class="text-slate-800">.</span></a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-slate-700 font-medium hover:text-blue-600 transition">Home</a>
+                    <a href="about.html" class="text-slate-700 font-medium hover:text-blue-600 transition">About</a>
+                    <a href="services.html" class="text-blue-600 font-semibold hover:text-blue-700 transition">Services</a>
+                    <a href="portfolio.html" class="text-slate-700 font-medium hover:text-blue-600 transition">Portfolio</a>
+                    <a href="packages.html" class="text-slate-700 font-medium hover:text-blue-600 transition">Packages</a>
+                    <a href="contact.html" class="bg-blue-600 text-white px-6 py-2 rounded-full font-medium hover:bg-blue-700 transition shadow-lg hover:shadow-blue-500/30">Book Now</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-800 hover:text-blue-600 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl absolute w-full left-0 top-full">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="index.html" class="block px-3 py-2 text-base font-medium text-slate-700">Home</a>
+                <a href="about.html" class="block px-3 py-2 text-base font-medium text-slate-700">About</a>
+                <a href="services.html" class="block px-3 py-2 text-base font-semibold text-blue-600">Services</a>
+                <a href="contact.html" class="block px-3 py-2 text-base font-medium text-white bg-blue-600 rounded-md text-center mt-4">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-slate-900 flex items-center justify-center text-center">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=2000" alt="Event Lighting" class="w-full h-full object-cover opacity-20">
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-5xl lg:text-6xl font-extrabold text-white mb-6">World-Class Execution,<br><span class="text-blue-500">Local Expertise.</span></h1>
+            <p class="text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto">
+                Discover our comprehensive suite of event management services tailored specifically for the dynamic landscape of Bangladesh.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-16 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="p-6">
+                    <div class="w-16 h-16 mx-auto bg-blue-50 rounded-full flex items-center justify-center text-blue-600 text-2xl mb-4">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">End-to-End Solutions</h3>
+                    <p class="text-slate-600 text-sm">We handle concept, design, logistics, and execution. You only need to deal with one dedicated manager.</p>
+                </div>
+                <div class="p-6 border-y md:border-y-0 md:border-x border-slate-100">
+                    <div class="w-16 h-16 mx-auto bg-blue-50 rounded-full flex items-center justify-center text-blue-600 text-2xl mb-4">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">In-House Production</h3>
+                    <p class="text-slate-600 text-sm">We own our AV gear, LED screens, and fabrication workshop, ensuring top quality without third-party markups.</p>
+                </div>
+                <div class="p-6">
+                    <div class="w-16 h-16 mx-auto bg-blue-50 rounded-full flex items-center justify-center text-blue-600 text-2xl mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Risk Management</h3>
+                    <p class="text-slate-600 text-sm">From backup generators to sudden rain plans and traffic coordination, we anticipate every BD scenario.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-slate-50" id="explore-services">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-blue-600 font-bold tracking-wide uppercase mb-2">Explore Directory</h2>
+                <h3 class="text-3xl font-extrabold text-slate-900">What Do You Need Help With?</h3>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active px-6 py-2 rounded-full border border-slate-300 font-semibold text-slate-600 hover:border-blue-600 hover:text-blue-600 transition" data-filter="all">All Services</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-slate-300 font-semibold text-slate-600 hover:border-blue-600 hover:text-blue-600 transition" data-filter="corporate">Corporate</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-slate-300 font-semibold text-slate-600 hover:border-blue-600 hover:text-blue-600 transition" data-filter="wedding">Weddings</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-slate-300 font-semibold text-slate-600 hover:border-blue-600 hover:text-blue-600 transition" data-filter="concert">Concerts & PR</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="service-grid">
+                
+                <div class="filter-item active-item bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition" data-category="corporate">
+                    <i class="fas fa-handshake text-4xl text-blue-600 mb-6"></i>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">AGMs & Seminars</h4>
+                    <p class="text-slate-600 mb-4">Professional setups for Annual General Meetings, compliant setups, and VIP protocols for top executives.</p>
+                    <ul class="text-sm text-slate-500 space-y-2 mb-6">
+                        <li><i class="fas fa-check text-blue-500 mr-2"></i> Registration Desks</li>
+                        <li><i class="fas fa-check text-blue-500 mr-2"></i> LED Screen & AV</li>
+                    </ul>
+                    <a href="packages.html" class="text-blue-600 font-bold hover:underline">See Packages <i class="fas fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <div class="filter-item active-item bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition" data-category="wedding">
+                    <i class="fas fa-spa text-4xl text-pink-500 mb-6"></i>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Gaye Holud / Mehendi</h4>
+                    <p class="text-slate-600 mb-4">Vibrant, culturally rich setups. We handle traditional floral decorations, stage design, and dance floor logistics.</p>
+                    <ul class="text-sm text-slate-500 space-y-2 mb-6">
+                        <li><i class="fas fa-check text-pink-500 mr-2"></i> Marigold Floral Art</li>
+                        <li><i class="fas fa-check text-pink-500 mr-2"></i> Sound & Lighting</li>
+                    </ul>
+                    <a href="packages.html" class="text-pink-600 font-bold hover:underline">See Packages <i class="fas fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <div class="filter-item active-item bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition" data-category="corporate">
+                    <i class="fas fa-rocket text-4xl text-blue-600 mb-6"></i>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Product Launches</h4>
+                    <p class="text-slate-600 mb-4">Make a massive impact. We provide 3D projection mapping, stage fabrication, and press media management.</p>
+                    <ul class="text-sm text-slate-500 space-y-2 mb-6">
+                        <li><i class="fas fa-check text-blue-500 mr-2"></i> 3D Stage Fabrication</li>
+                        <li><i class="fas fa-check text-blue-500 mr-2"></i> Media & PR Coverage</li>
+                    </ul>
+                    <a href="packages.html" class="text-blue-600 font-bold hover:underline">See Packages <i class="fas fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <div class="filter-item active-item bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition" data-category="wedding">
+                    <i class="fas fa-rings-wedding text-4xl text-pink-500 mb-6"></i>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Grand Receptions</h4>
+                    <p class="text-slate-600 mb-4">Luxury wedding management. From premium Kacchi catering to majestic crystal decor and VVIP seating arrangements.</p>
+                    <ul class="text-sm text-slate-500 space-y-2 mb-6">
+                        <li><i class="fas fa-check text-pink-500 mr-2"></i> Premium Catering Ties</li>
+                        <li><i class="fas fa-check text-pink-500 mr-2"></i> Crystal & Light Decor</li>
+                    </ul>
+                    <a href="packages.html" class="text-pink-600 font-bold hover:underline">See Packages <i class="fas fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <div class="filter-item active-item bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition" data-category="concert">
+                    <i class="fas fa-guitar text-4xl text-purple-600 mb-6"></i>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Concerts & Festivals</h4>
+                    <p class="text-slate-600 mb-4">Handling events for 10,000+ crowds. Heavy-duty trussing, line-array sound systems, and strict crowd control.</p>
+                    <ul class="text-sm text-slate-500 space-y-2 mb-6">
+                        <li><i class="fas fa-check text-purple-500 mr-2"></i> Ticketing Integration</li>
+                        <li><i class="fas fa-check text-purple-500 mr-2"></i> Heavy Security & Barricades</li>
+                    </ul>
+                    <a href="packages.html" class="text-purple-600 font-bold hover:underline">See Packages <i class="fas fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <div class="filter-item active-item bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition" data-category="concert">
+                    <i class="fas fa-bullhorn text-4xl text-purple-600 mb-6"></i>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Brand Activations</h4>
+                    <p class="text-slate-600 mb-4">Mall activations, roadshows, and BTL marketing campaigns across Dhaka, Chattogram, and Sylhet.</p>
+                    <ul class="text-sm text-slate-500 space-y-2 mb-6">
+                        <li><i class="fas fa-check text-purple-500 mr-2"></i> Custom Kiosk Design</li>
+                        <li><i class="fas fa-check text-purple-500 mr-2"></i> Promoter Management</li>
+                    </ul>
+                    <a href="packages.html" class="text-purple-600 font-bold hover:underline">See Packages <i class="fas fa-arrow-right text-xs"></i></a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070" alt="Corporate Event BD" class="rounded-2xl shadow-xl">
+            </div>
+            <div class="md:w-1/2">
+                <div class="inline-block bg-blue-100 text-blue-700 font-bold px-3 py-1 rounded-full text-sm mb-4">For Businesses</div>
+                <h3 class="text-3xl font-extrabold text-slate-900 mb-6">Corporate Event Management</h3>
+                <p class="text-slate-600 mb-6 leading-relaxed">
+                    In the fast-paced business environment of Bangladesh, corporate events demand precision. Whether it's a high-stakes investor pitch at Radisson Blu or a massive year-end dealer conference, our corporate division speaks your language.
+                </p>
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-blue-600 mt-1"></i>
+                        <span class="text-slate-700 font-medium">Digital RSVP & Check-in Apps</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-blue-600 mt-1"></i>
+                        <span class="text-slate-700 font-medium">Protocol & VVIP Handling</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-blue-600 mt-1"></i>
+                        <span class="text-slate-700 font-medium">Corporate Gifting & Crests</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-blue-600 mt-1"></i>
+                        <span class="text-slate-700 font-medium">Live Streaming Services</span>
+                    </div>
+                </div>
+                <a href="portfolio.html" class="text-blue-600 font-bold hover:text-blue-800 transition">View Corporate Gallery &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col-reverse md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <div class="inline-block bg-pink-100 text-pink-700 font-bold px-3 py-1 rounded-full text-sm mb-4">For Families</div>
+                <h3 class="text-3xl font-extrabold text-slate-900 mb-6">Luxury Wedding Planning</h3>
+                <p class="text-slate-600 mb-6 leading-relaxed">
+                    A Bangladeshi wedding is a grand celebration of culture, food, and family. We remove the stress of vendor haggling and logistics, allowing the families to actually enjoy the festivities. From Senakunja to ICCB, we transform spaces into dreamscapes.
+                </p>
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-heart text-pink-500 mt-1"></i>
+                        <span class="text-slate-700 font-medium">Master Kacchi Caterers</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-heart text-pink-500 mt-1"></i>
+                        <span class="text-slate-700 font-medium">Cinematic Photography</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-heart text-pink-500 mt-1"></i>
+                        <span class="text-slate-700 font-medium">Thematic Stage Design</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-heart text-pink-500 mt-1"></i>
+                        <span class="text-slate-700 font-medium">Bridal Entry Concepts</span>
+                    </div>
+                </div>
+                <a href="portfolio.html" class="text-pink-600 font-bold hover:text-pink-800 transition">View Wedding Gallery &rarr;</a>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070" alt="Wedding BD" class="rounded-2xl shadow-xl border-4 border-white">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-blue-500 font-bold tracking-wide uppercase mb-2">Technical Excellence</h2>
+            <h3 class="text-3xl font-extrabold mb-12">We Own Our Gear. We Own The Execution.</h3>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700">
+                    <i class="fas fa-tv text-4xl text-blue-400 mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">LED Mapping</h4>
+                    <p class="text-slate-400 text-sm">High-resolution P3 & P4 LED walls for immersive stage backdrops.</p>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700">
+                    <i class="fas fa-volume-up text-4xl text-blue-400 mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Pro Audio</h4>
+                    <p class="text-slate-400 text-sm">JBL & Yamaha Line-Array systems tuned for massive arenas or intimate halls.</p>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700">
+                    <i class="fas fa-lightbulb text-4xl text-blue-400 mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Intelligent Lighting</h4>
+                    <p class="text-slate-400 text-sm">Moving heads, wash lights, and laser shows programmed by experts.</p>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700">
+                    <i class="fas fa-hammer text-4xl text-blue-400 mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Custom Fabrication</h4>
+                    <p class="text-slate-400 text-sm">In-house carpentry and metalwork for unique props and stages.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-blue-600 font-bold tracking-wide uppercase mb-2">Our Process</h2>
+                <h3 class="text-3xl font-extrabold text-slate-900">4 Steps to a Flawless Event</h3>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8 relative">
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-slate-100 -translate-y-1/2 z-0"></div>
+                
+                <div class="relative z-10 text-center">
+                    <div class="w-16 h-16 mx-auto bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mb-6 shadow-lg shadow-blue-500/30 border-4 border-white">1</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Consultation</h4>
+                    <p class="text-slate-600 text-sm">We meet to understand your vision, budget, and exact requirements.</p>
+                </div>
+                <div class="relative z-10 text-center">
+                    <div class="w-16 h-16 mx-auto bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mb-6 shadow-lg shadow-blue-500/30 border-4 border-white">2</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Design & Proposal</h4>
+                    <p class="text-slate-600 text-sm">We provide 3D mockups, detailed itineraries, and transparent cost sheets.</p>
+                </div>
+                <div class="relative z-10 text-center">
+                    <div class="w-16 h-16 mx-auto bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mb-6 shadow-lg shadow-blue-500/30 border-4 border-white">3</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Production & Setup</h4>
+                    <p class="text-slate-600 text-sm">Our logistics team secures the venue and handles all pre-event fabrication.</p>
+                </div>
+                <div class="relative z-10 text-center">
+                    <div class="w-16 h-16 mx-auto bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mb-6 shadow-lg shadow-blue-500/30 border-4 border-white">4</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Execution</h4>
+                    <p class="text-slate-600 text-sm">On the day, your dedicated manager runs the show flawlessly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-blue-50 border-t border-blue-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-2/3 mb-8 md:mb-0">
+                <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Standard with Utsab Events</h3>
+                <p class="text-slate-600">No matter the size of the event, every client receives our baseline quality guarantees.</p>
+            </div>
+            <div class="md:w-1/3 flex flex-wrap gap-2 justify-end">
+                <span class="bg-white border border-blue-200 text-blue-700 px-4 py-2 rounded-full text-sm font-bold shadow-sm"><i class="fas fa-user-tie mr-1"></i> Dedicated Manager</span>
+                <span class="bg-white border border-blue-200 text-blue-700 px-4 py-2 rounded-full text-sm font-bold shadow-sm"><i class="fas fa-bolt mr-1"></i> Power Backup Plan</span>
+                <span class="bg-white border border-blue-200 text-blue-700 px-4 py-2 rounded-full text-sm font-bold shadow-sm"><i class="fas fa-file-invoice-dollar mr-1"></i> Transparent Billing</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white text-center">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-3xl font-extrabold text-slate-900 mb-6">Have Questions?</h3>
+            <p class="text-slate-600 mb-8">Wondering about our cancellation policies, payment terms, or venue restrictions in Dhaka? We've got answers.</p>
+            <a href="faq.html" class="inline-flex items-center text-slate-800 font-bold hover:text-blue-600 transition">
+                Read our Frequently Asked Questions <i class="fas fa-long-arrow-alt-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[url('https://images.unsplash.com/photo-1511556532299-8f662fc26c06?q=80&w=2074')] bg-cover bg-center relative">
+        <div class="absolute inset-0 bg-blue-900/90 mix-blend-multiply"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-extrabold text-white mb-6">Found What You're Looking For?</h2>
+            <p class="text-xl text-blue-100 mb-10">Let's discuss pricing and availability for your preferred dates.</p>
+            <a href="packages.html" class="bg-white text-blue-600 px-8 py-4 rounded-full font-bold shadow-xl hover:shadow-2xl hover:bg-slate-50 transition inline-block">
+                View Packages & Pricing
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-400 py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="index.html" class="text-2xl font-extrabold text-white tracking-tighter mb-6 inline-block">UTSAB<span class="text-blue-600">.</span></a>
+                    <p class="text-sm leading-relaxed mb-6">The premier event management agency in Bangladesh, specializing in corporate events, luxury weddings, and large-scale concerts.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wide text-sm">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="about.html" class="hover:text-blue-500 transition">About Us</a></li>
+                        <li><a href="services.html" class="hover:text-blue-500 transition">Our Services</a></li>
+                        <li><a href="portfolio.html" class="hover:text-blue-500 transition">Portfolio</a></li>
+                        <li><a href="packages.html" class="hover:text-blue-500 transition">Packages</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wide text-sm">Legal & Help</h4>
+                    <ul class="space-y-3">
+                        <li><a href="faq.html" class="hover:text-blue-500 transition">FAQs</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition">Terms of Service</a></li>
+                        <li><a href="team.html" class="hover:text-blue-500 transition">Our Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wide text-sm">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt mt-1 text-blue-500"></i> <span>Banani, Dhaka 1213,<br>Bangladesh</span></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-phone-alt text-blue-500"></i> <span>+880 1700 000000</span></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-blue-500"></i> <span>hello@utsabevents.bd</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2026 Utsab Event Management. All rights reserved.</p>
+                <p class="mt-4 md:mt-0">Crafted for the Bangladeshi Market</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // 2. Sticky Navbar Glass Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('glass-nav', 'shadow-md');
+                    navbar.classList.remove('bg-transparent', 'py-4');
+                    navbar.classList.add('py-2');
+                } else {
+                    navbar.classList.remove('glass-nav', 'shadow-md', 'py-2');
+                    navbar.classList.add('bg-transparent', 'py-4');
+                }
+            });
+
+            // 3. Service Filter Logic
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const filterItems = document.querySelectorAll('.filter-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-blue-600', 'text-white');
+                        b.classList.add('text-slate-600');
+                    });
+                    
+                    // Add active class to clicked button
+                    btn.classList.add('active', 'bg-blue-600', 'text-white');
+                    btn.classList.remove('text-slate-600');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    filterItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.classList.remove('hidden-item');
+                            item.classList.add('active-item');
+                        } else {
+                            item.classList.remove('active-item');
+                            item.classList.add('hidden-item');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

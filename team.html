@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team | Utsab Event Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        
+        /* Member Card Hover */
+        .member-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .member-card:hover { transform: translateY(-10px); }
+        .member-overlay { opacity: 0; transition: all 0.4s ease; }
+        .member-card:hover .member-overlay { opacity: 1; }
+        
+        /* Filter Animations */
+        .filter-item { transition: all 0.4s ease; }
+        .filter-item.hidden-item { opacity: 0; transform: scale(0.9); position: absolute; pointer-events: none; z-index: -1; }
+        .filter-item.active-item { opacity: 1; transform: scale(1); position: relative; z-index: 1; }
+        .filter-btn.active { background-color: #2563eb; color: white; border-color: #2563eb; }
+
+        /* Modal Animation */
+        .modal { opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .modal.open { opacity: 1; visibility: visible; }
+        .modal-content { transform: scale(0.9); transition: all 0.3s ease; }
+        .modal.open .modal-content { transform: scale(1); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="text-3xl font-extrabold text-blue-600 tracking-tighter">UTSAB<span class="text-slate-800">.</span></a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-slate-700 font-medium hover:text-blue-600 transition">Home</a>
+                    <a href="about.html" class="text-slate-700 font-medium hover:text-blue-600 transition">About</a>
+                    <a href="services.html" class="text-slate-700 font-medium hover:text-blue-600 transition">Services</a>
+                    <a href="portfolio.html" class="text-slate-700 font-medium hover:text-blue-600 transition">Portfolio</a>
+                    <a href="packages.html" class="text-slate-700 font-medium hover:text-blue-600 transition">Packages</a>
+                    <a href="contact.html" class="bg-blue-600 text-white px-6 py-2 rounded-full font-medium hover:bg-blue-700 transition shadow-lg hover:shadow-blue-500/30">Book Now</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-800 hover:text-blue-600 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl absolute w-full left-0 top-full z-50">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="index.html" class="block px-3 py-2 text-base font-medium text-slate-700">Home</a>
+                <a href="about.html" class="block px-3 py-2 text-base font-medium text-slate-700">About</a>
+                <a href="services.html" class="block px-3 py-2 text-base font-medium text-slate-700">Services</a>
+                <a href="portfolio.html" class="block px-3 py-2 text-base font-medium text-slate-700">Portfolio</a>
+                <a href="packages.html" class="block px-3 py-2 text-base font-medium text-slate-700">Packages</a>
+                <a href="contact.html" class="block px-3 py-2 text-base font-medium text-white bg-blue-600 rounded-md text-center mt-4">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-slate-900 flex items-center justify-center text-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070" alt="Team Work" class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-5xl lg:text-6xl font-extrabold text-white mb-6">The Brains Behind <br><span class="text-blue-500">The Magic.</span></h1>
+            <p class="text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto">
+                We are a collective of designers, logisticians, engineers, and visionaries dedicated to elevating the event standard in Bangladesh.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-16 bg-white border-b border-slate-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <i class="fas fa-quote-left text-4xl text-blue-200 mb-6"></i>
+            <h2 class="text-2xl md:text-3xl font-bold text-slate-800 leading-relaxed">
+                "In a city as unpredictable as Dhaka, you don't just need event planners. You need problem solvers. Our leadership team brings cross-industry expertise to ensure every contingency is covered."
+            </h2>
+            <p class="mt-6 text-slate-500 font-bold tracking-widest uppercase text-sm">- Board of Directors</p>
+        </div>
+    </section>
+
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-blue-600 font-bold tracking-wide uppercase mb-2">Executive Board</h2>
+                <h3 class="text-4xl font-extrabold text-slate-900">Meet The Founders</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="member-card relative rounded-2xl overflow-hidden bg-white shadow-lg border border-slate-100 cursor-pointer group" onclick="openModal('modal-mujahid')">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800" class="w-full h-72 object-cover object-top" alt="Mujahid Raj">
+                    <div class="member-overlay absolute inset-0 bg-blue-900/80 flex items-center justify-center backdrop-blur-sm">
+                        <span class="text-white font-bold border-2 border-white px-6 py-2 rounded-full">View Profile</span>
+                    </div>
+                    <div class="p-6 text-center border-t border-slate-100 group-hover:bg-blue-50 transition">
+                        <h4 class="text-xl font-bold text-slate-900">Mujahid Raj</h4>
+                        <p class="text-blue-600 font-medium text-sm">Founder & Managing Director</p>
+                    </div>
+                </div>
+
+                <div class="member-card relative rounded-2xl overflow-hidden bg-white shadow-lg border border-slate-100 cursor-pointer group" onclick="openModal('modal-fidbi')">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=800" class="w-full h-72 object-cover object-top" alt="Fidbi Hasan">
+                    <div class="member-overlay absolute inset-0 bg-blue-900/80 flex items-center justify-center backdrop-blur-sm">
+                        <span class="text-white font-bold border-2 border-white px-6 py-2 rounded-full">View Profile</span>
+                    </div>
+                    <div class="p-6 text-center border-t border-slate-100 group-hover:bg-blue-50 transition">
+                        <h4 class="text-xl font-bold text-slate-900">Fidbi Hasan</h4>
+                        <p class="text-blue-600 font-medium text-sm">Chief Creative Officer</p>
+                    </div>
+                </div>
+
+                <div class="member-card relative rounded-2xl overflow-hidden bg-white shadow-lg border border-slate-100 cursor-pointer group" onclick="openModal('modal-mayad')">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800" class="w-full h-72 object-cover object-top" alt="Asmaul Husna Mayad">
+                    <div class="member-overlay absolute inset-0 bg-blue-900/80 flex items-center justify-center backdrop-blur-sm">
+                        <span class="text-white font-bold border-2 border-white px-6 py-2 rounded-full">View Profile</span>
+                    </div>
+                    <div class="p-6 text-center border-t border-slate-100 group-hover:bg-blue-50 transition">
+                        <h4 class="text-xl font-bold text-slate-900">Asmaul Husna Mayad</h4>
+                        <p class="text-blue-600 font-medium text-sm">Head of Operations</p>
+                    </div>
+                </div>
+
+                <div class="member-card relative rounded-2xl overflow-hidden bg-white shadow-lg border border-slate-100 cursor-pointer group" onclick="openModal('modal-alin')">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=800" class="w-full h-72 object-cover object-top" alt="Alin Das">
+                    <div class="member-overlay absolute inset-0 bg-blue-900/80 flex items-center justify-center backdrop-blur-sm">
+                        <span class="text-white font-bold border-2 border-white px-6 py-2 rounded-full">View Profile</span>
+                    </div>
+                    <div class="p-6 text-center border-t border-slate-100 group-hover:bg-blue-50 transition">
+                        <h4 class="text-xl font-bold text-slate-900">Alin Das</h4>
+                        <p class="text-blue-600 font-medium text-sm">Dir. of Technical Productions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-y border-slate-200" id="departments">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Our Extended Family</h2>
+                
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="filter-btn active px-6 py-2 rounded-full border border-slate-300 font-semibold text-slate-600 hover:border-blue-600 hover:text-blue-600 transition" data-filter="all">All Departments</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-slate-300 font-semibold text-slate-600 hover:border-blue-600 hover:text-blue-600 transition" data-filter="logistics">Logistics & Venues</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-slate-300 font-semibold text-slate-600 hover:border-blue-600 hover:text-blue-600 transition" data-filter="creative">Creative & Design</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-slate-300 font-semibold text-slate-600 hover:border-blue-600 hover:text-blue-600 transition" data-filter="tech">Tech & AV</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6" id="team-grid">
+                
+                <div class="filter-item active-item text-center" data-category="logistics">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-4 border-slate-100" alt="Team">
+                    <h5 class="font-bold text-slate-900">Rahim Uddin</h5>
+                    <p class="text-xs text-slate-500 uppercase">Venue Manager</p>
+                </div>
+
+                <div class="filter-item active-item text-center" data-category="creative">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=400" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-4 border-slate-100" alt="Team">
+                    <h5 class="font-bold text-slate-900">Sabrina Haque</h5>
+                    <p class="text-xs text-slate-500 uppercase">Floral Designer</p>
+                </div>
+
+                <div class="filter-item active-item text-center" data-category="tech">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-4 border-slate-100" alt="Team">
+                    <h5 class="font-bold text-slate-900">Tanvir Hasan</h5>
+                    <p class="text-xs text-slate-500 uppercase">Sound Engineer</p>
+                </div>
+
+                <div class="filter-item active-item text-center" data-category="creative">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-4 border-slate-100" alt="Team">
+                    <h5 class="font-bold text-slate-900">Mahiya Rahman</h5>
+                    <p class="text-xs text-slate-500 uppercase">3D Stage Artist</p>
+                </div>
+
+                <div class="filter-item active-item text-center" data-category="logistics">
+                    <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=400" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-4 border-slate-100" alt="Team">
+                    <h5 class="font-bold text-slate-900">Shafiqul Islam</h5>
+                    <p class="text-xs text-slate-500 uppercase">Fleet Coordinator</p>
+                </div>
+
+                <div class="filter-item active-item text-center" data-category="tech">
+                    <img src="https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?q=80&w=400" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-4 border-slate-100" alt="Team">
+                    <h5 class="font-bold text-slate-900">Anik Das</h5>
+                    <p class="text-xs text-slate-500 uppercase">Lighting Programmer</p>
+                </div>
+
+                <div class="filter-item active-item text-center" data-category="logistics">
+                    <img src="https://images.unsplash.com/photo-1531123897727-8f129e1bfa8ea?q=80&w=400" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-4 border-slate-100" alt="Team">
+                    <h5 class="font-bold text-slate-900">Farhana Hossain</h5>
+                    <p class="text-xs text-slate-500 uppercase">Protocol Officer</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-blue-500 font-bold tracking-wide uppercase mb-2">Life at Utsab</h2>
+                    <h3 class="text-3xl font-extrabold text-white">Behind The Scenes</h3>
+                </div>
+                <p class="text-slate-400 max-w-sm text-sm mt-4 md:mt-0">The 3 AM setups, the heavy lifting, and the smiles after a successful execution.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img src="https://images.unsplash.com/photo-1511556820780-d912e42b4980?q=80&w=600" class="w-full h-48 object-cover rounded-xl grayscale hover:grayscale-0 transition duration-500" alt="Behind Scenes">
+                <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=600" class="w-full h-48 object-cover rounded-xl grayscale hover:grayscale-0 transition duration-500" alt="Behind Scenes">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=600" class="w-full h-48 object-cover rounded-xl grayscale hover:grayscale-0 transition duration-500" alt="Behind Scenes">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=600" class="w-full h-48 object-cover rounded-xl grayscale hover:grayscale-0 transition duration-500" alt="Behind Scenes">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-extrabold text-slate-900">Our Culture & DNA</h2>
+                <p class="text-slate-600 mt-4 max-w-2xl mx-auto">What makes our team the most reliable event crew in Bangladesh.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-6">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Military Precision</h4>
+                    <p class="text-slate-600 text-sm">We operate on strict timelines. Traffic in Dhaka isn't an excuse; it's a variable we plan for in advance.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-6">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Radical Empathy</h4>
+                    <p class="text-slate-600 text-sm">We understand that a wedding or a massive corporate launch carries immense emotional weight for our clients.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-6">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Hands-on Execution</h4>
+                    <p class="text-slate-600 text-sm">Our directors don't just sit in offices. You will find them on the floor during setup, adjusting the trussing and lighting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-12 bg-blue-600 rounded-3xl overflow-hidden shadow-2xl">
+            <div class="md:w-1/2 p-10 lg:p-16 text-white">
+                <h2 class="text-3xl lg:text-4xl font-extrabold mb-6">Want to create magic with us?</h2>
+                <p class="text-blue-100 mb-8 leading-relaxed">We are always on the lookout for talented 3D designers, logistic masters, and client relationship managers in Dhaka.</p>
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-blue-300"></i> Market Leading Salary</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-blue-300"></i> Post-Event Rest Days</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-blue-300"></i> Fast-Track Promotions</li>
+                </ul>
+                <a href="contact.html" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:shadow-xl hover:bg-slate-50 transition">
+                    View Open Positions
+                </a>
+            </div>
+            <div class="md:w-1/2 h-full hidden md:block">
+                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2084" alt="Team Meeting" class="h-full w-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-extrabold text-center text-slate-900 mb-12">Team & Hiring FAQs</h2>
+            <div class="space-y-4">
+                <details class="group bg-white border border-slate-200 rounded-xl cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-slate-800">
+                        <span>Do you hire freelancers for events?</span>
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-blue-600"></i></span>
+                    </summary>
+                    <div class="text-slate-600 p-6 pt-0 text-sm leading-relaxed">
+                        Yes, during peak wedding and corporate seasons (November - February), we hire freelance ushers, registration desk staff, and junior coordinators. Keep an eye on our LinkedIn page.
+                    </div>
+                </details>
+                <details class="group bg-white border border-slate-200 rounded-xl cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-slate-800">
+                        <span>Will a founder be present at my event?</span>
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-blue-600"></i></span>
+                    </summary>
+                    <div class="text-slate-600 p-6 pt-0 text-sm leading-relaxed">
+                        For all Elite Corporate Packages and Luxury Receptions, either Mujahid, Asmaul, or Fidbi directly oversees the execution. For standard packages, a highly trained Senior Manager takes the lead.
+                    </div>
+                </details>
+                <details class="group bg-white border border-slate-200 rounded-xl cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-slate-800">
+                        <span>How big is your technical crew?</span>
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-blue-600"></i></span>
+                    </summary>
+                    <div class="text-slate-600 p-6 pt-0 text-sm leading-relaxed">
+                        Led by Alin Das, our full-time technical crew consists of 15 permanent AV engineers and fabricators, ensuring our equipment is handled internally without third-party reliance.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white text-center">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-extrabold text-slate-900 mb-6">Trust Your Event to the Experts.</h2>
+            <p class="text-lg text-slate-600 mb-10">Don't leave your big day to chance. Book the most dedicated team in Bangladesh.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="contact.html" class="bg-blue-600 text-white px-8 py-4 rounded-full font-bold shadow-lg hover:shadow-xl hover:bg-blue-700 transition">
+                    Contact Our Team <i class="fas fa-headset ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-400 py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="index.html" class="text-2xl font-extrabold text-white tracking-tighter mb-6 inline-block">UTSAB<span class="text-blue-600">.</span></a>
+                    <p class="text-sm leading-relaxed mb-6">The premier event management agency in Bangladesh, specializing in corporate events, luxury weddings, and large-scale concerts.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wide text-sm">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="about.html" class="hover:text-blue-500 transition">About Us</a></li>
+                        <li><a href="services.html" class="hover:text-blue-500 transition">Our Services</a></li>
+                        <li><a href="portfolio.html" class="hover:text-blue-500 transition">Portfolio</a></li>
+                        <li><a href="packages.html" class="hover:text-blue-500 transition">Packages</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wide text-sm">Legal & Help</h4>
+                    <ul class="space-y-3">
+                        <li><a href="faq.html" class="hover:text-blue-500 transition">FAQs</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition">Terms of Service</a></li>
+                        <li><a href="team.html" class="hover:text-blue-500 transition">Our Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wide text-sm">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt mt-1 text-blue-500"></i> <span>Banani, Dhaka 1213,<br>Bangladesh</span></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-phone-alt text-blue-500"></i> <span>+880 1700 000000</span></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-blue-500"></i> <span>hello@utsabevents.bd</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2026 Utsab Event Management. All rights reserved.</p>
+                <p class="mt-4 md:mt-0">Crafted for the Bangladeshi Market</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal-mujahid" class="modal fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm modal-bg cursor-pointer" onclick="closeModal('modal-mujahid')"></div>
+        <div class="modal-content relative bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+            <button onclick="closeModal('modal-mujahid')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-2xl z-10">&times;</button>
+            <div class="md:w-2/5 h-64 md:h-auto">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800" class="w-full h-full object-cover" alt="Mujahid Raj">
+            </div>
+            <div class="md:w-3/5 p-8 lg:p-12 flex flex-col justify-center">
+                <h3 class="text-3xl font-extrabold text-slate-900 mb-1">Mujahid Raj</h3>
+                <p class="text-blue-600 font-bold mb-6 uppercase tracking-wide text-sm">Founder & Managing Director</p>
+                <p class="text-slate-600 leading-relaxed mb-6">With a deep background in web development, SEO, and project management, Mujahid brings a tech-savvy approach to event management. He founded Utsab Events to bridge the gap between creative design and flawless logistical execution in the Bangladeshi market.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-600 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:mujahidraj65@gmail.com" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-600 hover:text-white transition"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-fidbi" class="modal fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm modal-bg cursor-pointer" onclick="closeModal('modal-fidbi')"></div>
+        <div class="modal-content relative bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+            <button onclick="closeModal('modal-fidbi')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-2xl z-10">&times;</button>
+            <div class="md:w-2/5 h-64 md:h-auto">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=800" class="w-full h-full object-cover" alt="Fidbi Hasan">
+            </div>
+            <div class="md:w-3/5 p-8 lg:p-12 flex flex-col justify-center">
+                <h3 class="text-3xl font-extrabold text-slate-900 mb-1">Fidbi Hasan</h3>
+                <p class="text-blue-600 font-bold mb-6 uppercase tracking-wide text-sm">Chief Creative Officer</p>
+                <p class="text-slate-600 leading-relaxed mb-6">Fidbi is the visionary behind our most stunning stage designs and thematic experiences. With an eye for modern aesthetics blended with traditional Bangladeshi culture, Fidbi ensures every event looks like a masterpiece.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-600 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-mayad" class="modal fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm modal-bg cursor-pointer" onclick="closeModal('modal-mayad')"></div>
+        <div class="modal-content relative bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+            <button onclick="closeModal('modal-mayad')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-2xl z-10">&times;</button>
+            <div class="md:w-2/5 h-64 md:h-auto">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800" class="w-full h-full object-cover" alt="Asmaul Husna Mayad">
+            </div>
+            <div class="md:w-3/5 p-8 lg:p-12 flex flex-col justify-center">
+                <h3 class="text-3xl font-extrabold text-slate-900 mb-1">Asmaul Husna Mayad</h3>
+                <p class="text-blue-600 font-bold mb-6 uppercase tracking-wide text-sm">Head of Operations</p>
+                <p class="text-slate-600 leading-relaxed mb-6">Mayad runs the complex machinery of Utsab Events. From coordinating with 50+ venue partners across Dhaka to managing vendor supply chains, Mayad ensures zero delays and absolute perfection on the ground.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-600 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-alin" class="modal fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm modal-bg cursor-pointer" onclick="closeModal('modal-alin')"></div>
+        <div class="modal-content relative bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+            <button onclick="closeModal('modal-alin')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-2xl z-10">&times;</button>
+            <div class="md:w-2/5 h-64 md:h-auto">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=800" class="w-full h-full object-cover" alt="Alin Das">
+            </div>
+            <div class="md:w-3/5 p-8 lg:p-12 flex flex-col justify-center">
+                <h3 class="text-3xl font-extrabold text-slate-900 mb-1">Alin Das</h3>
+                <p class="text-blue-600 font-bold mb-6 uppercase tracking-wide text-sm">Dir. of Technical Productions</p>
+                <p class="text-slate-600 leading-relaxed mb-6">Alin commands our heavy machinery. From setting up P3 LED walls to mapping Line-Array sound systems for massive concerts, Alin brings technical brilliance and uncompromising safety standards to every stage.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-600 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic (Global)
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Close modals on Escape key
+            document.addEventListener('keydown', (e) => {
+                if(e.key === "Escape") {
+                    document.querySelectorAll('.modal.open').forEach(modal => {
+                        modal.classList.remove('open');
+                        document.body.style.overflow = 'auto';
+                    });
+                }
+            });
+
+            // Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // Sticky Navbar Glass Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('glass-nav', 'shadow-md');
+                    navbar.classList.remove('bg-transparent', 'py-4');
+                    navbar.classList.add('py-2');
+                } else {
+                    navbar.classList.remove('glass-nav', 'shadow-md', 'py-2');
+                    navbar.classList.add('bg-transparent', 'py-4');
+                }
+            });
+
+            // Department Filter Logic
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const filterItems = document.querySelectorAll('.filter-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-blue-600', 'text-white');
+                        b.classList.add('text-slate-600');
+                    });
+                    
+                    // Add active class to clicked button
+                    btn.classList.add('active', 'bg-blue-600', 'text-white');
+                    btn.classList.remove('text-slate-600');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    filterItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.classList.remove('hidden-item');
+                            item.classList.add('active-item');
+                        } else {
+                            item.classList.remove('active-item');
+                            item.classList.add('hidden-item');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
